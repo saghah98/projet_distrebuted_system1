@@ -1,0 +1,54 @@
+Project 1 - Calculation System Using TCP Sockets
+===============================================
+Objective:
+  Implement a distributed calculation system using TCP sockets.
+  The system includes a multi-threaded Java server, a Java client,
+  and a C client. All communication follows the specified 3-line protocol.
+
+Protocol:
+  Client -> Server:
+    NUMBER : <value>
+    NUMBER : <value>
+    OPERATOR : + | - | * | /
+  Server -> Client:
+    RESULT : <value>
+    ERROR : <description>
+
+Implementation summary:
+  - Server: Java (Server.java, ClientHandler.java, Logger.java)
+    * Multi-threaded: each client handled by a separate ClientHandler thread.
+    * Validation: format checks, numeric checks, operator validation, division by zero.
+    * Logging: synchronized file appends to logs.txt with timestamps.
+
+  - Clients:
+    * Java client: console-based, sends 3 lines and prints response.
+    * C client: portable C code (works on Linux/Mac; MinGW on Windows), uses sockets.
+
+How to run:
+  1) Start server:
+     cd server
+     javac Server.java ClientHandler.java Logger.java
+     java Server
+
+  2) Run Java client (another terminal):
+     cd client-java
+     javac Client.java
+     java Client
+
+  3) Run C client:
+     cd client-c
+     make
+     ./client
+
+Tests performed:
+  - 10 * 5 -> RESULT : 50
+  - 3 / 0  -> ERROR : Division by zero
+  - invalid operator -> ERROR : Invalid operator. Use + - * /
+  - non-numeric -> ERROR : Non-numeric value.
+
+Logs:
+  The server appends entries to server/logs.txt. Example entry format:
+  [2025-11-27T22:13:55.123] /127.0.0.1:51324 -> 10.0 * 5.0 = 50
+
+Conclusion:
+  This deliverable follows the assignment closely and is structured for easy grading.

@@ -1,0 +1,147 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.net.Socket;
+import java.util.Scanner;
+
+public class Client {
+   public static final String DEFAULT_HOST = "127.0.0.1";
+   public static final int DEFAULT_PORT = 5000;
+
+   public Client() {
+   }
+
+   public static void main(String[] var0) {
+      String var1 = "127.0.0.1";
+      int var2 = 5000;
+      if (var0.length > 0) {
+         var1 = var0[0];
+      }
+
+      if (var0.length > 1) {
+         try {
+            var2 = Integer.parseInt(var0[1]);
+         } catch (NumberFormatException var81) {
+            System.err.println("Invalid port number. Using default: 5000");
+         }
+      }
+
+      System.out.println("Connecting to server at " + var1 + ":" + var2);
+      System.out.println("Type 'exit' or 'quit' to disconnect\n");
+      Scanner var3 = new Scanner(System.in);
+
+      try {
+         Socket var4 = new Socket(var1, var2);
+         Throwable var5 = null;
+
+         try {
+            BufferedWriter var6 = new BufferedWriter(new OutputStreamWriter(var4.getOutputStream()));
+            Throwable var7 = null;
+
+            try {
+               BufferedReader var8 = new BufferedReader(new InputStreamReader(var4.getInputStream()));
+               Throwable var9 = null;
+
+               try {
+                  System.out.println("Connected successfully!\n");
+
+                  while(true) {
+                     System.out.print("Enter number 1 (or 'exit' to quit): ");
+                     String var10 = var3.nextLine().trim();
+                     if (!var10.equalsIgnoreCase("exit") && !var10.equalsIgnoreCase("quit")) {
+                        System.out.print("Enter number 2: ");
+                        String var11 = var3.nextLine().trim();
+                        if (!var11.equalsIgnoreCase("exit") && !var11.equalsIgnoreCase("quit")) {
+                           System.out.print("Enter operator (+ - * /): ");
+                           String var12 = var3.nextLine().trim();
+                           if (!var12.equalsIgnoreCase("exit") && !var12.equalsIgnoreCase("quit")) {
+                              var6.write("NUMBER : " + var10 + "\n");
+                              var6.write("NUMBER : " + var11 + "\n");
+                              var6.write("OPERATOR : " + var12 + "\n");
+                              var6.flush();
+                              String var13 = var8.readLine();
+                              if (var13 == null) {
+                                 System.out.println("No response from server. Connection closed.");
+                                 break;
+                              }
+
+                              System.out.println("Server response: " + var13);
+                              System.out.println();
+                              continue;
+                           }
+
+                           System.out.println("Disconnecting...");
+                           break;
+                        }
+
+                        System.out.println("Disconnecting...");
+                        break;
+                     }
+
+                     System.out.println("Disconnecting...");
+                     break;
+                  }
+
+                  System.out.println("Connection closed.");
+               } catch (Throwable var82) {
+                  var9 = var82;
+                  throw var82;
+               } finally {
+                  if (var8 != null) {
+                     if (var9 != null) {
+                        try {
+                           var8.close();
+                        } catch (Throwable var80) {
+                           var9.addSuppressed(var80);
+                        }
+                     } else {
+                        var8.close();
+                     }
+                  }
+
+               }
+            } catch (Throwable var84) {
+               var7 = var84;
+               throw var84;
+            } finally {
+               if (var6 != null) {
+                  if (var7 != null) {
+                     try {
+                        var6.close();
+                     } catch (Throwable var79) {
+                        var7.addSuppressed(var79);
+                     }
+                  } else {
+                     var6.close();
+                  }
+               }
+
+            }
+         } catch (Throwable var86) {
+            var5 = var86;
+            throw var86;
+         } finally {
+            if (var4 != null) {
+               if (var5 != null) {
+                  try {
+                     var4.close();
+                  } catch (Throwable var78) {
+                     var5.addSuppressed(var78);
+                  }
+               } else {
+                  var4.close();
+               }
+            }
+
+         }
+      } catch (IOException var88) {
+         System.err.println("Connection error: " + var88.getMessage());
+      } finally {
+         var3.close();
+      }
+
+   }
+}

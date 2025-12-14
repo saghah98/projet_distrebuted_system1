@@ -1,0 +1,140 @@
+========================================
+QUICK START GUIDE
+========================================
+
+EASIEST WAY TO USE:
+-------------------
+Double-click: start.bat
+
+This will show you a simple menu:
+1. Start Server - Set up the calculation server
+2. Connect as Client - Connect to a server (local or remote)
+3. Compile All - Compile all code
+4. View Server Logs - See connection history
+5. Exit
+
+HOW TO USE:
+-----------
+
+OPTION 1: Run Server on This PC
+   1. Double-click start.bat
+   2. Choose option 1 (Start Server)
+   3. Press Enter to use default port 5000 (or enter a custom port)
+   4. Server will start and wait for connections
+   5. To find your IP address for others to connect:
+      - Open Command Prompt and type: ipconfig
+      - Look for "IPv4 Address" (e.g., 192.168.1.100)
+
+OPTION 2: Connect to Server (Remote Control)
+   1. Double-click start.bat
+   2. Choose option 2 (Connect as Client)
+   3. Choose client type (Java or C)
+   4. Enter server IP address:
+      - Press Enter for localhost (if server is on same PC)
+      - Or type the server's IP (e.g., 192.168.1.100)
+   5. Press Enter for default port 5000 (or enter custom port)
+   6. Client will connect and you can perform calculations
+
+NETWORK SETUP (Connecting from Other PCs):
+-------------------------------------------
+If someone wants to connect from another PC:
+
+1. Start server on one PC (Option 1 above)
+
+2. Configure Windows Firewall on server PC:
+   - Open Windows Defender Firewall
+   - Advanced settings → Inbound Rules → New Rule
+   - Port → TCP → Specific port: 5000
+   - Allow the connection → Apply to all profiles
+   - Name it "Calculation Server"
+
+3. Find server PC's IP address:
+   - Run: ipconfig
+   - Note the IPv4 Address (e.g., 192.168.1.100)
+
+4. On client PC:
+   - Run start.bat
+   - Choose option 2 (Connect as Client)
+   - Enter the server's IP address when prompted
+   - Enter port (5000) when prompted
+
+EXAMPLE SESSION:
+----------------
+Server PC:
+   > start.bat → 1 → [Enter] → Server starts on port 5000
+
+Client PC:
+   > start.bat → 2 → 1 → 192.168.1.100 → 5000
+   Connected successfully!
+   
+   Enter number 1 (or 'exit' to quit): 10
+   Enter number 2: 5
+   Enter operator: +
+   Server response: RESULT : 15
+   
+   Enter number 1 (or 'exit' to quit): 20
+   Enter number 2: 4
+   Enter operator: *
+   Server response: RESULT : 80
+   
+   Enter number 1 (or 'exit' to quit): exit
+   Disconnecting...
+   Connection closed.
+
+NEW FEATURE - CONTINUOUS CONNECTION:
+------------------------------------
+Clients now stay connected! You can:
+- Perform multiple calculations without reconnecting
+- Type 'exit' or 'quit' at any prompt to disconnect
+- Server handles multiple requests from same client
+
+ALTERNATIVE (Command Line):
+----------------------------
+If you prefer command line:
+
+Start server:
+   > start-server.bat
+   (Will prompt for port)
+
+Start Java client:
+   > start-java-client.bat
+   (Will prompt for IP and port)
+
+Start C client:
+   > start-c-client.bat
+   (Will prompt for IP and port)
+
+FILES:
+------
+start.bat              - Main interactive launcher (USE THIS!)
+launcher.bat           - Alternative launcher with more options
+start-server.bat       - Server only
+start-java-client.bat  - Java client only
+start-c-client.bat     - C client only
+README-NETWORK.txt     - Detailed network setup guide
+
+TROUBLESHOOTING:
+----------------
+Problem: Can't connect from another PC
+   → Check Windows Firewall settings
+   → Make sure both PCs are on same network
+   → Verify server IP address with ipconfig
+
+Problem: "Address already in use"
+   → Another program is using port 5000
+   → Use a different port (e.g., 8080)
+
+Problem: Compilation errors
+   → Make sure JDK is installed (for Java)
+   → Make sure GCC/MinGW is installed (for C)
+
+SUPPORTED OPERATIONS:
+---------------------
++ (addition)
+- (subtraction)
+* (multiplication)
+/ (division)
+
+========================================
+Need more help? See README-NETWORK.txt
+========================================
